@@ -103,9 +103,8 @@ python -m stjoseph schedule-mass "$(date '+%Y-12-25 12:00')" --mass-date "$(date
 To schedule the New Year Day mass (Solemnity of Mary, the Holy Mother of God):
 
 ```sh
-python -m stjoseph schedule-mass "$(date '+%Y-01-01 10:00')" --mass-date "$(date '+%Y-01-01')" --schedule-end "$(date '+%Y-01-01 11:00')" --public
+python -m stjoseph schedule-mass "$(date -d 'next year 1/1 10:00' +'%Y-%m-%d %H:%M')" --mass-date "$(date -d 'next year 1/1 10:00' +'%Y-01-01')" --schedule-end "$(date -d 'next year 1/1 10:00' +'%Y-01-01 11:00')" --public
 ```
-
 
 To list masses that were scheduled but for whatever reason didn't air or were cut off after a short amount of time (under 15 minutes), then these are eligible for deletion:
 

@@ -1,10 +1,12 @@
 import datetime as dt
-from collections.abc import Callable
-from typing import Any, cast
+from typing import TYPE_CHECKING, Any, cast
 from unittest.mock import Mock
 
 from stjoseph.api import models
 from stjoseph.api.services.channel import Channel
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
 
 
 def test_upsert_broadcast_sends_recording_location_to_video_update() -> None:

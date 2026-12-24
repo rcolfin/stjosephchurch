@@ -1,10 +1,12 @@
-import datetime as dt
-from typing import Final
+from typing import TYPE_CHECKING, Final
 
 import jinja2
 from catholic_mass_readings.models import Mass, SectionType
 
 from stjoseph.api import constants
+
+if TYPE_CHECKING:
+    import datetime as dt
 
 DESCRIPTION: Final[str] = """
 Please consider giving this video a like, and subscribing to the channel. Thanks for watching, and see you all next week. Please share this video with family and friends.

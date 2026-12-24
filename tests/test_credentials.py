@@ -1,14 +1,18 @@
 import json
-from pathlib import Path
+from typing import TYPE_CHECKING
 from unittest.mock import Mock
 
 import pytest
 from google.auth.exceptions import RefreshError
-from google.oauth2.credentials import Credentials
 from googleapiclient.errors import HttpError
 
 from stjoseph.api import oauth2
 from stjoseph.api.services.channel import Channel
+
+if TYPE_CHECKING:
+    from pathlib import Path
+
+    from google.oauth2.credentials import Credentials
 
 
 def _http_error(status: int, reason: str) -> HttpError:

@@ -399,6 +399,7 @@ async def schedule_christmas_pageant(  # noqa: PLR0913
 ) -> None:
     channel_svc = services.Channel(creds)
 
+    scheduled_start = date - dt.timedelta(minutes=5)
     schedule_end = date + dt.timedelta(minutes=30) if schedule_end is None else schedule_end.astimezone(dt.UTC)
 
     # Check if this is already scheduled:
@@ -419,12 +420,18 @@ async def schedule_christmas_pageant(  # noqa: PLR0913
     description = generators.generate_description_christmas_pageant()
     if force and broadcast_id is not None:
         channel_svc.update_broadcast(
-            broadcast_id, title, description, date, scheduled_end_time=schedule_end, is_public=public, dry_run=dry_run
+            broadcast_id,
+            title,
+            description,
+            scheduled_start,
+            scheduled_end_time=schedule_end,
+            is_public=public,
+            dry_run=dry_run,
         )
 
         return
 
-    channel_svc.schedule_broadcast(title, description, date, schedule_end, is_public=public, dry_run=dry_run)
+    channel_svc.schedule_broadcast(title, description, scheduled_start, schedule_end, is_public=public, dry_run=dry_run)
 
 
 @cli.command()

@@ -1,7 +1,9 @@
-import datetime as dt
 from pathlib import Path
-from typing import Final
+from typing import TYPE_CHECKING, Final
 from zoneinfo import ZoneInfo
+
+if TYPE_CHECKING:
+    import datetime as dt
 
 MAX_RETRIES: Final[int] = 2
 

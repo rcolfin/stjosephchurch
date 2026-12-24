@@ -7,16 +7,15 @@ authors = [
 ]
 readme = "README.md"
 license = {text = "Apache"}
-requires-python = "<4.0,>=3.12"
+requires-python = "<4.0,>=3.14"
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
     "License :: OSI Approved :: Apache Software License",
     "Natural Language :: English",
     "Operating System :: OS Independent",
-    "Programming Language :: Python :: 3.12",
-    "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
 ]
 keywords = [
     "catholic",
@@ -30,7 +29,7 @@ dependencies = [
     "google-api-python-client<3.0.0,>=2.161.0",
     "google-auth-oauthlib<2.0.0,>=1.2.1",
     "asyncclick<9.0.0,>=8.1.8",
-    "catholic-mass-readings[browser]<1.0.0,>=0.8.1",
+    "catholic-mass-readings[browser]<1.0.0,>=0.9.0",
     "jinja2<4.0.0,>=3.1.5",
     "tenacity<10.0.0,>=9.1.2"
 ]
@@ -87,7 +86,7 @@ exclude = [
 
 line-length = 120
 indent-width = 4
-target-version = "py312"
+target-version = "py314"
 
 [tool.ruff.lint]
 select = [

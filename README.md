@@ -76,20 +76,28 @@ To schedule all Sunday masses up to a year:
 python -m stjoseph schedule-masses --public
 ```
 
-To schedule the Christ Pageant:
+To schedule the Christmas Pageant:
 
 (Schedules the Christmas Pageant at 4:00 PM.)
 
 ```sh
-python -m stjoseph schedule-christmas-pageant $(date '+%Y-12-24 15:55') --schedule-end $(date '+%Y-12-24 16:30') --public
+python -m stjoseph schedule-christmas-pageant "$(date '+%Y-12-24 16:00')" --schedule-end "$(date '+%Y-12-24 16:30')" --public
 ```
 
-To schedule the Christ Pageant mass:
+To schedule the Christmas eve mass (right after Pageant):
 
 (Schedules the mass on Christmas Eve at 4:30 PM using the Readings for the [Christmas Mass during the Night](https://bible.usccb.org/bible/readings/122526-Night.cfm).)
 
 ```sh
 python -m stjoseph schedule-mass "$(date '+%Y-12-24 16:30')" --mass-date "$(date '+%Y-12-25')" --schedule-end "$(date '+%Y-12-24 17:30')" --public --type night
+```
+
+To schedule the Christmas day mass:
+
+(Schedules the mass on Christmas Day Mass at 12:00 PM using the Readings for the [Christmas Mass during the Day](https://bible.usccb.org/bible/readings/122526-Day.cfm).)
+
+```sh
+python -m stjoseph schedule-mass "$(date '+%Y-12-25 12:00')" --mass-date "$(date '+%Y-12-25')" --schedule-end "$(date '+%Y-12-25 13:00')" --public --type day
 ```
 
 To schedule the New Year Day mass (Solemnity of Mary, the Holy Mother of God):

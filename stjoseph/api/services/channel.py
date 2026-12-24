@@ -312,7 +312,10 @@ class Channel:
 
     @retry(
         retry=retry_if_exception(
-            lambda exception: isinstance(exception, (google.auth.exceptions.RefreshError, HttpError))
+            lambda exception: (
+                isinstance(exception, google.auth.exceptions.RefreshError)
+                or (isinstance(exception, HttpError) and not Channel._is_live_streaming_not_enabled_error(exception))
+            )
         ),
         wait=wait_exponential(),
         stop=stop_after_attempt(constants.MAX_RETRIES),
@@ -340,6 +343,17 @@ class Channel:
         details = e.error_details if isinstance(e.error_details, list) else []
         return e.status_code == HTTPStatus.FORBIDDEN and any(
             isinstance(d, dict) and d.get("reason") == "insufficientPermissions" for d in details
+        )
+
+    @staticmethod
+    def _is_live_streaming_not_enabled_error(e: HttpError) -> bool:
+        """
+        Determines if the error is due to live streaming not being enabled on the channel, a permanent
+        account-level restriction that retrying cannot resolve.
+        """
+        details = e.error_details if isinstance(e.error_details, list) else []
+        return e.status_code == HTTPStatus.FORBIDDEN and any(
+            isinstance(d, dict) and d.get("reason") == "liveStreamingNotEnabled" for d in details
         )
 
     @staticmethod

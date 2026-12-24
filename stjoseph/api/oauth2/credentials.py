@@ -1,7 +1,6 @@
 import contextlib
 import logging
 from functools import wraps
-from os import PathLike
 from pathlib import Path
 from typing import TYPE_CHECKING, Final
 
@@ -15,6 +14,7 @@ from stjoseph.api import constants
 
 if TYPE_CHECKING:
     from collections.abc import Callable
+    from os import PathLike
 
 logger = logging.getLogger(__name__)
 

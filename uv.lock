@@ -131,7 +131,7 @@ wheels = [
 
 [[package]]
 name = "catholic-mass-readings"
-version = "0.9.1"
+version = "0.9.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiofiles" },
@@ -141,9 +141,9 @@ dependencies = [
     { name = "curl-cffi" },
     { name = "html5lib" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/63/65/8f9ccb12d4b7ccd091c6ae3bb6c14ba966678b18c979162d06ca045fda77/catholic_mass_readings-0.9.1.tar.gz", hash = "sha256:bcc1503f750db11171cfed73fb1ea6d98d1543dc2a1cbe32000dec1519a761b4", size = 88396, upload-time = "2026-12-24T20:21:31.546Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/5b/fd/7d66010748671402a9b34ba707b6e27c5e54596b62017fc73174a1eda970/catholic_mass_readings-0.9.2.tar.gz", hash = "sha256:e77742c5327816b99c05aa58973292794b9af32366e31945f3f24e309672cd0b", size = 88804, upload-time = "2026-12-25T00:44:20.153Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/78/c1/1580a2ff035f1461b70b8eb7b5fd862c62a57f2aba96df9cd0e88b8e012a/catholic_mass_readings-0.9.1-py3-none-any.whl", hash = "sha256:2ca916956a5b910743583616088180c067f611f9e11d62925ea22c411b8ea9f7", size = 34823, upload-time = "2026-12-24T20:21:30.541Z" },
+    { url = "https://files.pythonhosted.org/packages/ee/ff/a2821bc5b8957305ca05853e7ee3f1ecc29e3de2c2ddcca31fc542d1f081/catholic_mass_readings-0.9.2-py3-none-any.whl", hash = "sha256:2dfd7bcf8cc5b659cc82241ab0a6eeefb99b09c239e591fd281da26c234bbb1c", size = 35072, upload-time = "2026-12-25T00:44:19.115Z" },
 ]
 
 [package.optional-dependencies]
@@ -1197,7 +1197,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "asyncclick", specifier = ">=8.1.8,<9.0.0" },
-    { name = "catholic-mass-readings", extras = ["browser"], specifier = ">=0.9.0,<1.0.0" },
+    { name = "catholic-mass-readings", extras = ["browser"], specifier = ">=0.9.2,<1.0.0" },
     { name = "google-api-python-client", specifier = ">=2.161.0,<3.0.0" },
     { name = "google-auth", specifier = ">=2.38.0,<3.0.0" },
     { name = "google-auth-oauthlib", specifier = ">=1.2.1,<2.0.0" },
